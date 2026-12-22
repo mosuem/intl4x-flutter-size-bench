@@ -1,0 +1,6 @@
+{
+  "@@locale": "de",
+  "appTitle": "Gewohnheiten",
+  "streak": "{count, plural, =0{Noch keine Serie} =1{1 Tag Serie} other{{count} Tage Serie}}",
+  "lastUpdated": "Aktualisiert am {date}"
+}

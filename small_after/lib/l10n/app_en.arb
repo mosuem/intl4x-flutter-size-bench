@@ -1,0 +1,22 @@
+{
+  "@@locale": "en",
+  "appTitle": "Habit Journal",
+  "streak": "{count, plural, =0{No streak yet} =1{1 day streak} other{{count} day streak}}",
+  "@streak": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "lastUpdated": "Updated {date}",
+  "@lastUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  }
+}

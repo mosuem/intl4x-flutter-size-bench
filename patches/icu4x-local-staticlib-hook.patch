@@ -1,0 +1,21 @@
+--- a/hook/build.dart
++++ b/hook/build.dart
+@@ -70,7 +70,8 @@
+         file: builtLibrary,
+       ),
+       routing:
+-          buildOptions.buildMode != BuildModeEnum.local &&
++          (buildOptions.buildMode != BuildModeEnum.local ||
++                  (buildOptions.localPath?.path.endsWith('.a') ?? false)) &&
+               input.config.linkingEnabled
+           ? ToLinkHook(input.packageName)
+           : const ToAppBundle(),
+@@ -193,7 +194,7 @@
+   Future<Uri> build() async {
+     print('Running in `local` mode');
+     final targetOS = input.config.code.targetOS;
+-    final dylibFileName = targetOS.dylibFileName('icu4x');
++    final dylibFileName = (localPath?.path.endsWith('.a') ?? false) ? targetOS.staticlibFileName('icu4x') : targetOS.dylibFileName('icu4x');
+     final dylibFileUri = input.outputDirectory.resolve(dylibFileName);
+     final file = File(_localLibraryPath);
+     if (!(await file.exists())) {

@@ -1,0 +1,73 @@
+--- a/lib/src/table_calendar.dart
++++ b/lib/src/table_calendar.dart
+@@ -4,7 +4,7 @@
+ import 'dart:math';
+ 
+ import 'package:flutter/widgets.dart';
+-import 'package:intl/intl.dart';
++import 'package:intl4x/datetime_format.dart' as i4x;
+ import 'package:simple_gesture_detector/simple_gesture_detector.dart';
+ import 'package:table_calendar/src/customization/calendar_builders.dart';
+ import 'package:table_calendar/src/customization/calendar_style.dart';
+@@ -544,7 +544,7 @@
+               if (dowCell == null) {
+                 final weekdayString = widget.daysOfWeekStyle.dowTextFormatter
+                         ?.call(day, widget.locale) ??
+-                    DateFormat.E(widget.locale).format(day);
++                    i4x.DateTimeFormat.weekday(locale: widget.locale == null ? null : i4x.Locale.parse(widget.locale.toString()), length: i4x.DateTimeLength.short).format(day);
+ 
+                 final isWeekend =
+                     _isWeekend(day, weekendDays: widget.weekendDays);
+--- a/lib/src/widgets/calendar_header.dart
++++ b/lib/src/widgets/calendar_header.dart
+@@ -2,7 +2,7 @@
+ // SPDX-License-Identifier: Apache-2.0
+ 
+ import 'package:flutter/widgets.dart';
+-import 'package:intl/intl.dart';
++import 'package:intl4x/datetime_format.dart' as i4x;
+ import 'package:table_calendar/src/customization/header_style.dart';
+ import 'package:table_calendar/src/shared/utils.dart'
+     show CalendarFormat, DayBuilder;
+@@ -40,7 +40,7 @@
+   @override
+   Widget build(BuildContext context) {
+     final text = headerStyle.titleTextFormatter?.call(focusedMonth, locale) ??
+-        DateFormat.yMMMM(locale).format(focusedMonth);
++        i4x.DateTimeFormat.yearMonth(locale: locale == null ? null : i4x.Locale.parse(locale.toString()), length: i4x.DateTimeLength.long).format(focusedMonth);
+ 
+     return Container(
+       decoration: headerStyle.decoration,
+--- a/lib/src/widgets/cell_content.dart
++++ b/lib/src/widgets/cell_content.dart
+@@ -2,7 +2,7 @@
+ // SPDX-License-Identifier: Apache-2.0
+ 
+ import 'package:flutter/widgets.dart';
+-import 'package:intl/intl.dart';
++import 'package:intl4x/datetime_format.dart' as i4x;
+ import 'package:table_calendar/src/customization/calendar_builders.dart';
+ import 'package:table_calendar/src/customization/calendar_style.dart';
+ 
+@@ -44,8 +44,8 @@
+ 
+   @override
+   Widget build(BuildContext context) {
+-    final dowLabel = DateFormat.EEEE(locale).format(day);
+-    final dayLabel = DateFormat.yMMMMd(locale).format(day);
++    final dowLabel = i4x.DateTimeFormat.weekday(locale: locale == null ? null : i4x.Locale.parse(locale.toString()), length: i4x.DateTimeLength.long).format(day);
++    final dayLabel = i4x.DateTimeFormat.yearMonthDay(locale: locale == null ? null : i4x.Locale.parse(locale.toString()), length: i4x.DateTimeLength.long).format(day);
+     final semanticsLabel = '$dowLabel, $dayLabel';
+ 
+     Widget? cell =
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -10,7 +10,7 @@
+   flutter:
+     sdk: flutter
+ 
+-  intl: ">=0.20.3 <0.21.0"
++  intl4x: ^1.1.0
+   simple_gesture_detector: ^0.2.0
+ 
+ dev_dependencies:

@@ -1,0 +1,23 @@
+# Build artifacts & caches
+**/build/
+**/.dart_tool/
+**/.idea/
+**/*.iml
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.metadata
+**/android/.gradle/
+**/android/local.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+**/linux/flutter/ephemeral/
+**/linux/flutter/generated_plugin_registrant.*
+**/linux/flutter/generated_plugins.cmake
+
+# Locally assembled overrides, baked data, and compiled ICU4X staticlib
+/pkgs/
+/icu4x_out/
+/icu4x_target/
+/ffi-flutter-baked-data/

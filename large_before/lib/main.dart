@@ -1,0 +1,184 @@
+import 'package:diacritic/diacritic.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_localized_locales/flutter_localized_locales.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:humanizer/humanizer.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:l10n_countries/l10n_countries.dart';
+import 'package:table_calendar/table_calendar.dart';
+import 'package:timeago/timeago.dart' as timeago;
+import 'package:timezone/data/latest_all.dart' as tz;
+import 'package:timezone/timezone.dart' as tz;
+
+const _supported = [
+  Locale('en', 'US'),
+  Locale('de', 'DE'),
+  Locale('fr', 'FR'),
+  Locale('es', 'ES'),
+  Locale('ja', 'JP'),
+];
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
+  await initializeDateFormatting();
+  tz.initializeTimeZones();
+  timeago.setLocaleMessages('de', timeago.DeMessages());
+  timeago.setLocaleMessages('fr', timeago.FrMessages());
+  timeago.setLocaleMessages('es', timeago.EsMessages());
+  timeago.setLocaleMessages('ja', timeago.JaMessages());
+
+  runApp(
+    EasyLocalization(
+      supportedLocales: const [
+        Locale('en'),
+        Locale('de'),
+        Locale('fr'),
+        Locale('es'),
+        Locale('ja'),
+      ],
+      path: 'assets/translations',
+      fallbackLocale: const Locale('en'),
+      child: const LargeApp(),
+    ),
+  );
+}
+
+class LargeApp extends StatelessWidget {
+  const LargeApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      locale: context.locale,
+      supportedLocales: context.supportedLocales,
+      localizationsDelegates: [
+        ...context.localizationDelegates,
+        const LocaleNamesLocalizationsDelegate(),
+      ],
+      home: const HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final _notifications = FlutterLocalNotificationsPlugin();
+  int _count = 3;
+  DateTime _focused = DateTime.now();
+  String _tzName = 'Etc/UTC';
+  String _countryCode = 'DEU';
+  final List<String> _words = ['Äpfel', 'Apfel', 'Öl', 'Zebra', 'über'];
+  final List<String> _people = ['Alice', 'Bob', 'Carol'];
+
+  @override
+  void initState() {
+    super.initState();
+    _initPlatform();
+  }
+
+  Future<void> _initPlatform() async {
+    try {
+      await _notifications.initialize(
+        settings: const InitializationSettings(
+          linux: LinuxInitializationSettings(defaultActionName: 'Open'),
+        ),
+      );
+      final info = await FlutterTimezone.getLocalTimezone();
+      if (!mounted) return;
+      setState(() {
+        _tzName = info.identifier;
+      });
+    } catch (e) {
+      debugPrint('$e');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = context.locale;
+    final tag = loc.toString();
+    final lang = loc.languageCode;
+
+    final locNames = LocaleNames.of(context);
+    final displayLocale = locNames?.nameOf(tag) ?? tag;
+    final nativeLocale =
+        LocaleNamesLocalizationsDelegate.nativeLocaleNames[tag] ?? tag;
+
+    final countries = CountriesLocaleMapper().localize(
+      {_countryCode, 'USA', 'JPN'},
+      mainLocale: lang,
+    );
+    final countryLabel = countries[(isoCode: _countryCode, locale: lang)] ??
+        countries.values.join(', ');
+
+    final sorted = [..._words]
+      ..sort((a, b) => removeDiacritics(a).compareTo(removeDiacritics(b)));
+    final ordinal = _count.toOrdinalNumerical(locale: tag);
+    final joined = _people.take((_count % _people.length) + 1).join(', ');
+
+    final dateStr = DateFormat.yMMMd(tag).format(_focused);
+    final timeStr = DateFormat.jm(tag).format(_focused);
+    final decStr = NumberFormat.decimalPattern(tag).format(_count * 1234.56);
+    final compactStr = NumberFormat.compact(locale: tag).format(_count * 15000);
+    final currencyStr =
+        NumberFormat.currency(locale: tag, name: 'EUR').format(_count * 19.99);
+    final pluralStr = Intl.plural(
+      _count,
+      zero: 'none',
+      one: '$_count msg',
+      other: '$_count msgs',
+      locale: tag,
+    );
+    final agoStr = timeago.format(
+      _focused.subtract(Duration(minutes: _count * 7)),
+      locale: lang,
+    );
+    final location =
+        tz.timeZoneDatabase.locations[_tzName] ?? tz.getLocation('Etc/UTC');
+    final zoned = tz.TZDateTime.now(location);
+
+    return Scaffold(
+      appBar: AppBar(title: Text('title'.tr())),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text('hello'.tr(args: [_people.first])),
+          Text('items'.plural(_count, format: NumberFormat.decimalPattern(tag))),
+          Text('Locale: $displayLocale ($nativeLocale)'),
+          Text('Country: $countryLabel'),
+          Text('Sorted: ${sorted.join(" / ")}'),
+          Text('Ordinal: $ordinal | List: $joined'),
+          Text('Date: $dateStr | Time: $timeStr'),
+          Text('Dec: $decStr | Compact: $compactStr | Curr: $currencyStr'),
+          Text('Plural: $pluralStr | Ago: $agoStr'),
+          Text('TZ: $_tzName -> ${zoned.toIso8601String()}'),
+          Text('Supported: ${_supported.length}'),
+          TableCalendar<void>(
+            locale: tag,
+            firstDay: DateTime.utc(2020),
+            lastDay: DateTime.utc(2030),
+            focusedDay: _focused,
+            onPageChanged: (d) => setState(() => _focused = d),
+          ),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => setState(() {
+          _count++;
+          _countryCode = _count.isEven ? 'FRA' : 'DEU';
+          _words.add('item $_count');
+        }),
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}

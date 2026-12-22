@@ -1,0 +1,31 @@
+name: size_bench
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ^3.13.0
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.3
+  intl4x: ^1.1.0
+  timeago: ^3.7.1
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+dependency_overrides:
+  intl4x:
+    path: ../pkgs/intl4x_greg
+  icu4x:
+    path: ../pkgs/icu4x_opt
+  flutter_localizations:
+    path: ../pkgs/flutter_localizations
+flutter:
+  uses-material-design: true
+
+hooks:
+  user_defines:
+    icu4x:
+      buildMode: local
+      localPath: ../icu4x_out/libicu4x.a

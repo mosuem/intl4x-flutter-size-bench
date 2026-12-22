@@ -1,0 +1,42 @@
+--- a/lib/src/locale/locale_4x.dart
++++ b/lib/src/locale/locale_4x.dart
+@@ -60,10 +60,6 @@
+   String toString() => toLanguageTag();
+ 
+   @override
+-  Locale withCalendar(Calendar calendar) =>
+-      Locale4x(_locale.clone()..setUnicodeExtension('ca', calendar.jsName));
+-
+-  @override
+   Locale4x withNumberingSystem(NumberingSystem system) =>
+       Locale4x(_locale.clone()..setUnicodeExtension('nu', system.jsName));
+ 
+--- a/lib/src/locale/locale.dart
++++ b/lib/src/locale/locale.dart
+@@ -64,9 +64,6 @@
+     }
+   }
+ 
+-  /// Returns a new `Locale` with the given `calendar`.
+-  Locale withCalendar(Calendar calendar);
+-
+   /// Returns a new `Locale` with the given [system].
+   Locale withNumberingSystem(NumberingSystem system);
+ 
+--- a/lib/src/locale/locale_ecma.dart
++++ b/lib/src/locale/locale_ecma.dart
+@@ -71,14 +71,6 @@
+   String toString() => toLanguageTag();
+ 
+   @override
+-  Locale withCalendar(Calendar calendar) => LocaleEcma(
+-    LocaleJS.constructor(
+-      _locale.toString(),
+-      {'calendar': calendar.jsName}.jsify()!,
+-    ),
+-  );
+-
+-  @override
+   Locale withNumberingSystem(NumberingSystem system) => LocaleEcma(
+     LocaleJS.constructor(
+       _locale.toString(),

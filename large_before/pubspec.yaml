@@ -1,0 +1,28 @@
+name: size_bench
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ^3.13.0
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.3
+  easy_localization: ^3.0.8
+  flutter_localized_locales: ^2.0.5
+  l10n_countries: ^2.3.0
+  diacritic: ^0.1.6
+  humanizer: ^3.0.1
+  timeago: ^3.7.1
+  table_calendar: ^3.3.0
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+dependency_overrides:
+  flutter_localizations:
+    path: ../pkgs/flutter_localizations
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/translations/

@@ -1,0 +1,9 @@
+{
+  "title": "Einkaufen & Treffen",
+  "hello": "Hallo, {}!",
+  "items": {
+    "zero": "Keine Artikel",
+    "one": "{} Artikel",
+    "other": "{} Artikel"
+  }
+}

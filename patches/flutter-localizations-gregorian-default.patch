@@ -1,0 +1,64 @@
+--- a/lib/src/cupertino_localizations.dart
++++ b/lib/src/cupertino_localizations.dart
+@@ -139,8 +139,7 @@
+   }
+ 
+   List<String> _computeMonths() {
+-    final Locale intlLocale = Locale.parse(_localeName)
+-        .withCalendar(intl_calendar.Calendar.gregorian);
++    final Locale intlLocale = Locale.parse(_localeName);
+     final intl_datetime.DateTimeFormatter mdFormatter = intl_datetime.DateTimeFormat.monthDay(
+       locale: intlLocale,
+       length: intl_datetime.DateTimeLength.long,
+@@ -187,8 +186,7 @@
+   }
+ 
+   List<String> _computeStandaloneMonths() {
+-    final Locale intlLocale = Locale.parse(_localeName)
+-        .withCalendar(intl_calendar.Calendar.gregorian);
++    final Locale intlLocale = Locale.parse(_localeName);
+     final intl_datetime.DateTimeFormatterStandalone formatter = intl_datetime.DateTimeFormat.month(
+       locale: intlLocale,
+       length: intl_datetime.DateTimeLength.long,
+@@ -623,8 +621,7 @@
+       // TODO(mosuem): `bo`, `gsw`, and `tl` currently fall back to ICU4X root
+       // data on native (`tl` is not canonicalized to `fil`, unlike web
+       // Intl.Locale). Revisit once icu4x/intl4x adds data or canonicalization.
+-      final Locale intlLocale = Locale.parse(locale.toLanguageTag())
+-          .withCalendar(intl_calendar.Calendar.gregorian);
++      final Locale intlLocale = Locale.parse(locale.toLanguageTag());
+ 
+       final intl_datetime.DateTimeFormatterStandalone fullYearFormat = intl_datetime
+           .DateTimeFormat.year(locale: intlLocale, yearStyle: intl_datetime.YearStyle.full);
+--- a/lib/src/material_localizations.dart
++++ b/lib/src/material_localizations.dart
+@@ -225,8 +225,7 @@
+   }
+ 
+   List<String> _computeNarrowWeekdays() {
+-    final Locale intlLocale = Locale.parse(_localeName)
+-        .withCalendar(intl_calendar.Calendar.gregorian);
++    final Locale intlLocale = Locale.parse(_localeName);
+     final intl_datetime.DateTimeFormatter formatter = intl_datetime.DateTimeFormat.weekday(
+       locale: intlLocale,
+       length: intl_datetime.DateTimeLength.short,
+@@ -819,8 +818,7 @@
+       // TODO(mosuem): `bo`, `gsw`, and `tl` currently fall back to ICU4X root
+       // data on native (`tl` is not canonicalized to `fil`, unlike web
+       // Intl.Locale). Revisit once icu4x/intl4x adds data or canonicalization.
+-      final Locale intlLocale = Locale.parse(locale.toLanguageTag())
+-          .withCalendar(intl_calendar.Calendar.gregorian);
++      final Locale intlLocale = Locale.parse(locale.toLanguageTag());
+ 
+       final intl_datetime.DateTimeFormatterStandalone fullYearFormat = intl_datetime
+           .DateTimeFormat.year(locale: intlLocale, yearStyle: intl_datetime.YearStyle.full);
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -3,7 +3,6 @@
+ environment:
+   sdk: ^3.14.0-0
+ 
+-resolution: workspace
+ 
+ dependencies:
+   # To update these, use "flutter update-packages --force-upgrade".

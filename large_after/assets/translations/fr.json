@@ -1,0 +1,9 @@
+{
+  "title": "Boutique",
+  "hello": "Bonjour, {} !",
+  "items": {
+    "zero": "Aucun article",
+    "one": "{} article",
+    "other": "{} articles"
+  }
+}

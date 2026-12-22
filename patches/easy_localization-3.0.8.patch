@@ -1,0 +1,59 @@
+--- a/lib/easy_localization.dart
++++ b/lib/easy_localization.dart
+@@ -4,4 +4,4 @@
+ export 'package:easy_localization/src/asset_loader.dart';
+ export 'package:easy_localization/src/public.dart';
+ export 'package:easy_localization/src/public_ext.dart';
+-export 'package:intl/intl.dart';
++export 'package:intl4x/number_format.dart' hide Locale;
+--- a/lib/src/easy_localization_controller.dart
++++ b/lib/src/easy_localization_controller.dart
+@@ -1,7 +1,6 @@
+ import 'package:easy_localization/easy_localization.dart';
+ import 'package:flutter/material.dart';
+-import 'package:intl/intl_standalone.dart'
+-    if (dart.library.html) 'package:intl/intl_browser.dart';
++import 'package:intl4x/locale.dart' as i4x;
+ import 'package:shared_preferences/shared_preferences.dart';
+ 
+ import 'translations.dart';
+@@ -209,7 +208,7 @@
+     final preferences = await SharedPreferences.getInstance();
+     final strLocale = preferences.getString('locale');
+     _savedLocale = strLocale?.toLocale();
+-    final foundPlatformLocale = await findSystemLocale();
++    final foundPlatformLocale = i4x.Locale.system.toLanguageTag('_');
+     _deviceLocale = foundPlatformLocale.toLocale();
+     EasyLocalization.logger.debug('Localization initialized');
+   }
+--- a/lib/src/public.dart
++++ b/lib/src/public.dart
+@@ -1,5 +1,5 @@
+ import 'package:flutter/widgets.dart';
+-import 'package:intl/intl.dart';
++import 'package:intl4x/number_format.dart' hide Locale;
+ import 'localization.dart';
+ 
+ /// {@template tr}
+--- a/lib/src/public_ext.dart
++++ b/lib/src/public_ext.dart
+@@ -1,7 +1,7 @@
+ import 'package:easy_localization/src/exceptions.dart';
+ import 'package:easy_localization/src/localization.dart';
+ import 'package:flutter/widgets.dart';
+-import 'package:intl/intl.dart';
++import 'package:intl4x/number_format.dart' hide Locale;
+ 
+ import 'easy_localization_app.dart';
+ import 'public.dart' as ez;
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -14,7 +14,7 @@
+   flutter:
+     sdk: flutter
+   shared_preferences: '>=2.0.0 <3.0.0'
+-  intl: '>=0.17.0-0 <0.21.0'
++  intl4x: ^1.1.0
+   args: ^2.3.1
+   path: ^1.8.1
+   easy_logger: ^0.0.2
